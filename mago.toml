@@ -1,0 +1,24 @@
+version = "1"
+php-version = "8.1"
+
+[source]
+paths = ["my-plugin.php", "src", "tests"]
+excludes = ["vendor", "node_modules"]
+
+[formatter]
+preset = "laravel"
+
+[linter]
+integrations = ["wordpress", "pest", "phpunit"]
+
+[linter.rules]
+function-name = { enabled = false }
+no-global = { enabled = false }
+no-isset = { enabled = false }
+no-multi-assignments = { enabled = false }
+no-shorthand-ternary = { enabled = false }
+literal-named-argument = { enabled = false }
+prefer-arrow-function = { enabled = false }
+single-class-per-file = { enabled = false }
+strict-types = { enabled = false }
+use-compound-assignment = { enabled = false }

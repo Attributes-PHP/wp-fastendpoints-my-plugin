@@ -1,5 +1,4 @@
-/wp/
-/wp-content/
+/node_modules/
 /.idea/
 /tests/coverage/
 

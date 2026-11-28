@@ -1,0 +1,9 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+    "core": null,
+    "phpVersion": "8.1",
+    "testsEnvironment": false,
+    "mappings": {
+        "wp-content/plugins/my-plugin": "."
+    }
+}

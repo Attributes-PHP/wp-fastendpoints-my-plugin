@@ -32,10 +32,19 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci
+
       - name: Install PHP dependencies
         run: composer update --prefer-stable --no-interaction --no-progress --ansi
 
-      - name: Setup WordPress
+      - name: Start wp-env (WordPress ${{ matrix.wp_version }})
         run: composer run-script setup:wp:${{ matrix.wp_version }}
 
       - name: Linter
@@ -46,3 +55,7 @@ jobs:
 
       - name: Integration tests
         run: composer run-script test:integration
+
+      - name: Stop wp-env
+        if: always()
+        run: composer run-script env:stop
