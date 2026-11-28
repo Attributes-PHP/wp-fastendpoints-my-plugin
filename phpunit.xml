@@ -12,16 +12,12 @@
 			<directory>./tests/Integration/</directory>
 		</testsuite>
 	</testsuites>
-	<php>
-		<env name="TEST" value="true" force="true" />
-	</php>
-	<coverage processUncoveredFiles="true">
+	<source>
 		<include>
 			<directory suffix=".php">./src</directory>
 		</include>
-		<report>
-			<clover outputFile="tests/coverage/clover.xml"/>
-			<html outputDirectory="tests/coverage/html" lowUpperBound="50" highLowerBound="90"/>
-		</report>
-	</coverage>
+	</source>
+	<php>
+		<env name="TEST" value="true" force="true" />
+	</php>
 </phpunit>
