@@ -30,7 +30,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           tools: composer:v2
-          coverage: none
+          coverage: pcov
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -56,29 +56,9 @@ jobs:
       - name: Integration tests
         run: composer run-script test:integration
 
+      - name: Mutation tests (Pest native --mutate)
+        run: composer run-script test:mutations
+
       - name: Stop wp-env
         if: always()
         run: composer run-script env:stop
-
-  mutations:
-
-    runs-on: ubuntu-latest
-
-    name: Mutation testing - PHP 8.3
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          tools: composer:v2
-          coverage: pcov
-
-      - name: Install PHP dependencies
-        run: composer update --prefer-stable --no-interaction --no-progress --ansi
-
-      - name: Mutation tests
-        run: composer run-script test:mutations
