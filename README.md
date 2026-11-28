@@ -19,9 +19,9 @@
 
 ## Requirements
 
-- PHP 8.1+
+- PHP 8.2+
 - Node.js (LTS) + Docker, for [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/)
-- WordPress 6.x
+- WordPress 6.1+
 - [attributes-php/wp-fastendpoints](https://packagist.org/packages/attributes-php/wp-fastendpoints)
 
 ## Installation
@@ -55,7 +55,6 @@ Before running the integration tests you have to start the environment with the 
 version you want to use, via:
 
 ```bash
-composer setup:wp:6.0     # Starts wp-env with the latest 6.0.x version
 composer setup:wp:6.1     # Starts wp-env with the latest 6.1.x version
 composer setup:wp:6.2     # Starts wp-env with the latest 6.2.x version
 composer setup:wp:6.3     # Starts wp-env with the latest 6.3.x version

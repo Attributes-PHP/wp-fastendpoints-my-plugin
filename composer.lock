@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b09bb60112d7778d3380f2f28cfa0e7",
+    "content-hash": "1b3852248bf4e27083787aadeb568b96",
     "packages": [
         {
             "name": "attributes-php/options",
@@ -148,22 +148,22 @@
         },
         {
             "name": "attributes-php/wp-fastendpoints",
-            "version": "v3.1.1",
+            "version": "v4.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Attributes-PHP/wp-fastendpoints.git",
-                "reference": "07c66648e4729c12f34af97f990c55faaf80b556"
+                "reference": "ffa80a0c4bb3404a0050244ab346c6b2003d00a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Attributes-PHP/wp-fastendpoints/zipball/07c66648e4729c12f34af97f990c55faaf80b556",
-                "reference": "07c66648e4729c12f34af97f990c55faaf80b556",
+                "url": "https://api.github.com/repos/Attributes-PHP/wp-fastendpoints/zipball/ffa80a0c4bb3404a0050244ab346c6b2003d00a6",
+                "reference": "ffa80a0c4bb3404a0050244ab346c6b2003d00a6",
                 "shasum": ""
             },
             "require": {
                 "attributes-php/serialization": "^0.3",
                 "attributes-php/validation": "^0.9",
-                "attributes-php/wp-fastendpoints-contracts": "^2.1",
+                "attributes-php/wp-fastendpoints-contracts": "^3.1",
                 "php": "^8.1",
                 "php-di/invoker": "^2.0"
             },
@@ -174,6 +174,9 @@
                 "mockery/mockery": "^1.6",
                 "pestphp/pest-plugin-parallel": "^1.2",
                 "roots/acorn": "^4.2"
+            },
+            "suggest": {
+                "attributes-php/wp-exceptions": "Allows throwing exceptions instead of returning WP_Error'ss"
             },
             "type": "library",
             "autoload": {
@@ -193,23 +196,23 @@
             ],
             "support": {
                 "issues": "https://github.com/Attributes-PHP/wp-fastendpoints/issues",
-                "source": "https://github.com/Attributes-PHP/wp-fastendpoints/tree/v3.1.1"
+                "source": "https://github.com/Attributes-PHP/wp-fastendpoints/tree/v4.1.1"
             },
-            "time": "2025-11-13T20:29:10+00:00",
-            "published-time": "2025-11-13T20:31:11+00:00"
+            "time": "2026-10-30T17:32:15+00:00",
+            "published-time": "2026-10-30T17:39:57+00:00"
         },
         {
             "name": "attributes-php/wp-fastendpoints-contracts",
-            "version": "v2.2.0",
+            "version": "v3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Attributes-PHP/wp-fastendpoints-contracts.git",
-                "reference": "c5e9608fb91ea0cf27f2545b14b794df903c425f"
+                "reference": "a4326e8db6504593ecd396e4ebf2021f043aff43"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Attributes-PHP/wp-fastendpoints-contracts/zipball/c5e9608fb91ea0cf27f2545b14b794df903c425f",
-                "reference": "c5e9608fb91ea0cf27f2545b14b794df903c425f",
+                "url": "https://api.github.com/repos/Attributes-PHP/wp-fastendpoints-contracts/zipball/a4326e8db6504593ecd396e4ebf2021f043aff43",
+                "reference": "a4326e8db6504593ecd396e4ebf2021f043aff43",
                 "shasum": ""
             },
             "require": {
@@ -236,10 +239,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Attributes-PHP/wp-fastendpoints-contracts/issues",
-                "source": "https://github.com/Attributes-PHP/wp-fastendpoints-contracts/tree/v2.2.0"
+                "source": "https://github.com/Attributes-PHP/wp-fastendpoints-contracts/tree/v3.1.0"
             },
-            "time": "2025-10-10T11:27:37+00:00",
-            "published-time": "2025-10-10T11:28:09+00:00"
+            "time": "2026-10-28T15:05:52+00:00",
+            "published-time": "2026-10-28T15:08:01+00:00"
         },
         {
             "name": "php-di/invoker",
@@ -3617,22 +3620,23 @@
         },
         {
             "name": "symfony/string",
-            "version": "v6.4.49",
+            "version": "v7.4.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "6910c3715e0bd5cb2d3416348c0051bf54d43201"
+                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/6910c3715e0bd5cb2d3416348c0051bf54d43201",
-                "reference": "6910c3715e0bd5cb2d3416348c0051bf54d43201",
+                "url": "https://api.github.com/repos/symfony/string/zipball/93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
+                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1",
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3.0",
                 "symfony/polyfill-ctype": "~1.8",
-                "symfony/polyfill-intl-grapheme": "~1.0",
+                "symfony/polyfill-intl-grapheme": "~1.33",
                 "symfony/polyfill-intl-normalizer": "~1.0",
                 "symfony/polyfill-mbstring": "~1.0"
             },
@@ -3640,10 +3644,11 @@
                 "symfony/translation-contracts": "<2.5"
             },
             "require-dev": {
-                "symfony/http-client": "^5.4|^6.0|^7.0",
-                "symfony/intl": "^6.2|^7.0",
+                "symfony/emoji": "^7.1|^8.0",
+                "symfony/http-client": "^6.4|^7.0|^8.0",
+                "symfony/intl": "^6.4|^7.0|^8.0",
                 "symfony/translation-contracts": "^2.5|^3.0",
-                "symfony/var-exporter": "^5.4|^6.0|^7.0"
+                "symfony/var-exporter": "^6.4|^7.0|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -3682,7 +3687,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v6.4.49"
+                "source": "https://github.com/symfony/string/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -3702,8 +3707,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-23T15:23:41+00:00",
-            "published-time": "2026-10-28T18:17:03+00:00"
+            "time": "2026-11-25T18:09:18+00:00",
+            "published-time": "2026-11-27T14:42:23+00:00"
         },
         {
             "name": "theseer/tokenizer",
@@ -3900,7 +3905,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1"
+        "php": "^8.2"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
