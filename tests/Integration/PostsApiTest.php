@@ -95,7 +95,8 @@ test('Retrieves a post', function () {
     $request = new WP_REST_Request('GET', "/my-plugin/v1/posts/{$postId}");
     $response = $this->server->dispatch($request);
     // Ensures only the correct fields are returned
-    expect($response->get_status())->toBe(200)
+    expect($response->get_status())
+        ->toBe(200)
         ->and($response->get_data())
         ->toEqual([
             'post_title' => 'My testing message',
@@ -116,7 +117,8 @@ test('Delete a post', function () {
     $request = new WP_REST_Request('DELETE', "/my-plugin/v1/posts/{$postId}");
     $response = $this->server->dispatch($request);
     // Check that the post has been deleted
-    expect($response->get_status())->toBe(200)
+    expect($response->get_status())
+        ->toBe(200)
         ->and(get_post($postId))
         ->toHaveProperty('post_status', 'trash');
 })->group('api', 'posts');
@@ -126,7 +128,7 @@ test('Trying to manipulate a post without permissions', function (string $method
     $response = $this->server->dispatch($request);
     expect($response->get_status())->toBe(403);
 })->with([
-    ['POST', '/my-plugin/v1/posts'],
-    ['GET', '/my-plugin/v1/posts/1'],
+    ['POST',   '/my-plugin/v1/posts'],
+    ['GET',    '/my-plugin/v1/posts/1'],
     ['DELETE', '/my-plugin/v1/posts/1'],
 ])->group('api', 'posts');

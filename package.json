@@ -1,0 +1,10 @@
+{
+    "name": "my-plugin",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Sample plugin that demonstrates how to use FastEndpoints",
+    "license": "MIT",
+    "devDependencies": {
+        "@wordpress/env": "^12.2.0"
+    }
+}

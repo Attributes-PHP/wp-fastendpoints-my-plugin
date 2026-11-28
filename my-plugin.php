@@ -1,14 +1,14 @@
 <?php
 
 /*
-Plugin Name: My Plugin
-Plugin URI: https://github.com/matapatos/wp-fastendpoints/wiki/Quick-start
-Description: Sample plugin that demonstrates how to use FastEndpoints
-Version: 1.0
-Author: matapatos
-Author URI: https://github.com/matapatos
-License: MIT
-*/
+ * Plugin Name: My Plugin
+ * Plugin URI: https://github.com/matapatos/wp-fastendpoints/wiki/Quick-start
+ * Description: Sample plugin that demonstrates how to use FastEndpoints
+ * Version: 1.0
+ * Author: matapatos
+ * Author URI: https://github.com/matapatos
+ * License: MIT
+ */
 $composer = __DIR__.'/vendor/autoload.php';
 if (! file_exists($composer)) {
     wp_die(
