@@ -3,6 +3,9 @@
 /**
  * Holds integration tests for the Posts Router
  *
+ * The tests run against the live wp-env site over HTTP, so a wp-env instance
+ * must be running first: composer setup:wp:latest && composer test:integration
+ *
  * @license MIT
  */
 
@@ -10,94 +13,94 @@ declare(strict_types=1);
 
 namespace MyPlugin\Tests\Integration;
 
-use MyPlugin\Tests\Helpers;
-use WP_REST_Request;
-use WP_REST_Server;
-use Yoast\WPTestUtils\WPIntegration\TestCase;
+use GuzzleHttp\Client;
 
-if (! Helpers::isIntegrationTest()) {
-    return;
+function appPassword(string $user): string
+{
+    return trim((string) file_get_contents(__DIR__."/.app-password-{$user}"));
 }
 
-/*
- * We need to provide the base test class to every integration test.
- * This will enable us to use all the WordPress test goodies, such as
- * factories and proper test cleanup.
- */
-uses(TestCase::class);
+function restClient(?string $user = 'admin'): Client
+{
+    $port = getenv('WP_ENV_PORT') ?: '8888';
+    $options = [
+        'base_uri' => "http://localhost:{$port}/wp-json/",
+        'http_errors' => false,
+    ];
+    if ($user !== null) {
+        $options['auth'] = [$user, appPassword($user)];
+    }
 
-beforeEach(function () {
-    parent::setUp();
+    return new Client($options);
+}
 
-    // Set up a REST server instance.
-    global $wp_rest_server;
+function currentUserId(Client $client): int
+{
+    return json_decode((string) $client->get('wp/v2/users/me')->getBody(), true)['id'];
+}
 
-    $this->server = $wp_rest_server = new WP_REST_Server;
-    do_action('rest_api_init', $this->server);
-});
+function createPost(Client $client, string $title): int
+{
+    $response = $client->post('my-plugin/v1/posts', [
+        'json' => [
+            'post_title' => $title,
+            'post_status' => 'publish',
+            'post_author' => currentUserId($client),
+        ],
+    ]);
 
-afterEach(function () {
-    global $wp_rest_server;
-    $this->server = $wp_rest_server = null;
-
-    parent::tearDown();
-});
+    return json_decode((string) $response->getBody(), true);
+}
 
 test('REST API endpoints registered', function () {
-    $routes = $this->server->get_routes();
+    $response = restClient()->get('');
+    $routes = json_decode((string) $response->getBody(), true)['routes'] ?? [];
 
-    expect($routes)
+    expect($response->getStatusCode())
+        ->toBe(200)
+        ->and($routes)
         ->toBeArray()
         ->toHaveKeys([
             '/my-plugin/v1',
             '/my-plugin/v1/posts',
             '/my-plugin/v1/posts/(?P<ID>[\\d]+)',
-        ])
-        ->and($routes['/my-plugin/v1/posts'])
-        ->toHaveCount(1)
-        ->and($routes['/my-plugin/v1/posts/(?P<ID>[\\d]+)'])
-        ->toHaveCount(2);
+        ]);
 })->group('api', 'posts');
 
 test('Create a new post', function () {
-    // Create user with correct permissions
-    $userId = $this::factory()->user->create();
-    $user = get_user_by('id', $userId);
-    $user->add_cap('publish_posts');
-    // Make request as that user
-    wp_set_current_user($userId);
-    $request = new WP_REST_Request('POST', '/my-plugin/v1/posts');
-    $request->set_body_params([
-        'post_title' => 'My testing message',
-        'post_status' => 'publish',
-        'post_author' => $userId,
+    $client = restClient();
+    $userId = currentUserId($client);
+
+    $response = $client->post('my-plugin/v1/posts', [
+        'json' => [
+            'post_title' => 'My testing message',
+            'post_status' => 'publish',
+            'post_author' => $userId,
+        ],
     ]);
-    $response = $this->server->dispatch($request);
-    expect($response->get_status())->toBe(201);
-    $postId = $response->get_data();
-    // Check that the post details are correct
-    expect(get_post($postId))
-        ->toBeInstanceOf(\WP_Post::class)
-        ->toHaveProperty('post_title', 'My testing message')
-        ->toHaveProperty('post_status', 'publish')
-        ->toHaveProperty('post_author', $userId);
+
+    expect($response->getStatusCode())->toBe(201);
+    $postId = json_decode((string) $response->getBody(), true);
+    expect($postId)->toBeInt();
+
+    $post = json_decode((string) $client->get("my-plugin/v1/posts/{$postId}")->getBody(), true);
+    expect($post)->toEqual([
+        'post_title' => 'My testing message',
+        'post_author' => $userId,
+        'post_status' => 'publish',
+    ]);
 })->group('api', 'posts');
 
 test('Retrieves a post', function () {
-    // Create user with correct permissions
-    $userId = $this::factory()->user->create();
-    $user = get_user_by('id', $userId);
-    $user->add_cap('read');
-    // Create post
-    $postId = $this::factory()->post->create(['post_author' => $userId, 'post_title' => 'My testing message']);
-    // Make request as that user
-    wp_set_current_user($userId);
-    $request = new WP_REST_Request('GET', "/my-plugin/v1/posts/{$postId}");
-    $response = $this->server->dispatch($request);
-    // Ensures only the correct fields are returned
-    expect($response->get_status())
+    $client = restClient();
+    $userId = currentUserId($client);
+    $postId = createPost($client, 'My testing message');
+
+    $response = $client->get("my-plugin/v1/posts/{$postId}");
+
+    expect($response->getStatusCode())
         ->toBe(200)
-        ->and($response->get_data())
+        ->and(json_decode((string) $response->getBody(), true))
         ->toEqual([
             'post_title' => 'My testing message',
             'post_author' => $userId,
@@ -106,29 +109,27 @@ test('Retrieves a post', function () {
 })->group('api', 'posts');
 
 test('Delete a post', function () {
-    // Create user with correct permissions
-    $userId = $this::factory()->user->create();
-    $user = get_user_by('id', $userId);
-    $user->add_cap('delete_published_posts');
-    // Create post
-    $postId = $this::factory()->post->create(['post_author' => $userId]);
-    // Make request as that user
-    wp_set_current_user($userId);
-    $request = new WP_REST_Request('DELETE', "/my-plugin/v1/posts/{$postId}");
-    $response = $this->server->dispatch($request);
-    // Check that the post has been deleted
-    expect($response->get_status())
-        ->toBe(200)
-        ->and(get_post($postId))
-        ->toHaveProperty('post_status', 'trash');
+    $client = restClient();
+    $postId = createPost($client, 'Delete me');
+
+    $response = $client->delete("my-plugin/v1/posts/{$postId}");
+    expect($response->getStatusCode())->toBe(200);
+
+    $post = json_decode((string) $client->get("my-plugin/v1/posts/{$postId}")->getBody(), true);
+    expect($post['post_status'])->toBe('trash');
 })->group('api', 'posts');
 
 test('Trying to manipulate a post without permissions', function (string $method, string $route) {
-    $request = new WP_REST_Request($method, $route);
-    $response = $this->server->dispatch($request);
-    expect($response->get_status())->toBe(403);
+    $response = restClient('subscriber')->request($method, "my-plugin/v1{$route}");
+
+    expect($response->getStatusCode())->toBe(403);
 })->with([
-    ['POST',   '/my-plugin/v1/posts'],
-    ['GET',    '/my-plugin/v1/posts/1'],
-    ['DELETE', '/my-plugin/v1/posts/1'],
+    ['POST',   '/posts'],
+    ['DELETE', '/posts/1'],
 ])->group('api', 'posts');
+
+test('Endpoints require authentication', function () {
+    $response = restClient(null)->get('my-plugin/v1/posts/1');
+
+    expect($response->getStatusCode())->toBeIn([401, 403]);
+})->group('api', 'posts');

@@ -10,7 +10,7 @@
     }
   ],
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "attributes-php/wp-fastendpoints": "^4.0"
   },
   "autoload": {
@@ -30,10 +30,11 @@
     }
   },
   "require-dev": {
+    "brain/monkey": "^2.8",
     "carthage-software/mago": "^1.0",
+    "guzzlehttp/guzzle": "^8.0",
     "mockery/mockery": "^1.6",
-    "pestphp/pest": "^1.23",
-    "yoast/wp-test-utils": "^1.0"
+    "pestphp/pest": "^4.0"
   },
   "scripts": {
     "lint": [
@@ -43,20 +44,22 @@
     "env:start": "./node_modules/.bin/wp-env start",
     "env:stop": "./node_modules/.bin/wp-env stop",
     "env:destroy": "./node_modules/.bin/wp-env destroy --force",
-    "setup:wp:6.1": "WP_ENV_CORE=\"WordPress/WordPress#6.1\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.2": "WP_ENV_CORE=\"WordPress/WordPress#6.2\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.3": "WP_ENV_CORE=\"WordPress/WordPress#6.3\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.4": "WP_ENV_CORE=\"WordPress/WordPress#6.4\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.5": "WP_ENV_CORE=\"WordPress/WordPress#6.5\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.6": "WP_ENV_CORE=\"WordPress/WordPress#6.6\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
-    "setup:wp:6.7": "WP_ENV_CORE=\"WordPress/WordPress#6.7\" WP_ENV_PHP_VERSION=8.2 ./node_modules/.bin/wp-env start",
+    "env:prepare-tests": "./node_modules/.bin/wp-env run cli --env-cwd=wp-content/plugins/my-plugin wp eval-file tests/Integration/setup.php",
+    "setup:wp:6.4": "WP_ENV_CORE=\"WordPress/WordPress#6.4\" ./node_modules/.bin/wp-env start",
+    "setup:wp:6.5": "WP_ENV_CORE=\"WordPress/WordPress#6.5\" ./node_modules/.bin/wp-env start",
+    "setup:wp:6.6": "WP_ENV_CORE=\"WordPress/WordPress#6.6\" ./node_modules/.bin/wp-env start",
+    "setup:wp:6.7": "WP_ENV_CORE=\"WordPress/WordPress#6.7\" ./node_modules/.bin/wp-env start",
     "setup:wp:latest": "./node_modules/.bin/wp-env start",
     "test:lint": [
       "./vendor/bin/mago lint",
       "./vendor/bin/mago format --check"
     ],
     "test:unit": "./vendor/bin/pest --colors=always --group=unit",
-    "test:integration": "./node_modules/.bin/wp-env run cli --env-cwd=wp-content/plugins/my-plugin -- ./vendor/bin/pest --colors=always --group=integration",
+    "test:integration": [
+      "@env:prepare-tests",
+      "./vendor/bin/pest --colors=always --group=integration"
+    ],
+    "test:mutations": "./vendor/bin/pest --colors=always --group=unit --mutate --covered-only",
     "test": [
       "@test:lint",
       "@test:unit",
