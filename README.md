@@ -19,9 +19,9 @@
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
 - Node.js (LTS) + Docker, for [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/)
-- WordPress 6.1+
+- WordPress 6.4+
 - [attributes-php/wp-fastendpoints](https://packagist.org/packages/attributes-php/wp-fastendpoints)
 
 ## Installation
@@ -44,24 +44,22 @@ composer test:lint
 ```bash
 composer test             # Runs linter + unit and integration tests
 composer test:unit        # Runs unit tests
-composer test:integration # Runs integration tests inside the wp-env container
+composer test:integration # Runs integration tests over HTTP against the wp-env site
+composer test:mutations   # Runs mutation testing (Pest --mutate, needs PCOV/Xdebug)
 ```
 
 ### Setup WordPress
 
-The integration tests run inside a [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/)
-Docker container, which mounts this plugin and ships the WordPress PHPUnit test suite.
+The integration tests run over HTTP against a [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/)
+Docker container, which mounts this plugin and serves it on `http://localhost:8888`.
 Before running the integration tests you have to start the environment with the WordPress
 version you want to use, via:
 
 ```bash
-composer setup:wp:6.1     # Starts wp-env with the latest 6.1.x version
-composer setup:wp:6.2     # Starts wp-env with the latest 6.2.x version
-composer setup:wp:6.3     # Starts wp-env with the latest 6.3.x version
-composer setup:wp:6.4     # Starts wp-env with the latest 6.4.x version
-composer setup:wp:6.5     # Starts wp-env with the latest 6.5.x version
-composer setup:wp:6.6     # Starts wp-env with the latest 6.6.x version
-composer setup:wp:6.7     # Starts wp-env with the latest 6.7.x version
+composer setup:wp:6.4     # Starts wp-env with the latest 6.4.x version on PHP 8.3
+composer setup:wp:6.5     # Starts wp-env with the latest 6.5.x version on PHP 8.3
+composer setup:wp:6.6     # Starts wp-env with the latest 6.6.x version on PHP 8.3
+composer setup:wp:6.7     # Starts wp-env with the latest 6.7.x version on PHP 8.3
 composer setup:wp:latest  # Starts wp-env with the latest x.x.x version
 ```
 

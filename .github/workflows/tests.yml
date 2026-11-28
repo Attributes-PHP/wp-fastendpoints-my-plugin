@@ -16,8 +16,8 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        php: [ '8.2' ]
-        wp_version: [ '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', 'latest' ]
+        php: [ '8.3' ]
+        wp_version: [ '6.4', '6.5', '6.6', '6.7', 'latest' ]
 
     name: WordPress ^${{ matrix.wp_version }} - PHP ${{ matrix.php }}
 
@@ -59,3 +59,26 @@ jobs:
       - name: Stop wp-env
         if: always()
         run: composer run-script env:stop
+
+  mutations:
+
+    runs-on: ubuntu-latest
+
+    name: Mutation testing - PHP 8.3
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: pcov
+
+      - name: Install PHP dependencies
+        run: composer update --prefer-stable --no-interaction --no-progress --ansi
+
+      - name: Mutation tests
+        run: composer run-script test:mutations
